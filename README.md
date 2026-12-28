@@ -56,7 +56,7 @@ Deshalb tragen die Chips heute **Aussagen**: „Seite war schnell online", „ha
 
 Ein JSON-File pro Kunde in `src/config/clients/`. Root-URL (`/`) = burghardt.works (Slug bleibt `burghardt-studio`), weitere Kunden über ihren Slug (`/kundenname`).
 
-> **Stand heute: nur `burghardt-studio` ist registriert.** Jeder andere Slug liefert 404 (`notFound()`). Die Struktur ist für weitere Kunden vorbereitet, aber noch nicht befüllt.
+> **Stand heute: nur `burghardt-studio` ist registriert.** Jeder andere Slug zeigt die 404-Seite (`notFound()`, HTTP-Status dabei trotzdem 200). Die Struktur ist für weitere Kunden vorbereitet, aber noch nicht befüllt.
 
 ### Neuen Kunden hinzufügen
 
@@ -200,7 +200,7 @@ Dauer rund 4–5 Minuten (gemessen: 270 s). Danach mit Cache-Buster gegenprüfen
 curl -s "https://quality.burghardt.works/?cb=$(date +%s)" | grep "Erstell dir in einer halben Minute"
 ```
 
-Trotzdem auf einem Feature-Branch arbeiten und erst nach grünen Gates mergen — der Rückweg ist `git revert -m 1 <merge-commit>` plus Push, das deployt von selbst.
+Trotzdem auf einem Feature-Branch arbeiten und erst nach grünen Gates mergen — der Rückweg ist `git revert <commit>` (bei einem Merge-Commit mit `-m 1`) plus Push, das deployt von selbst.
 
 **Zu „45 unapplied configuration changes" im Coolify-UI:** Kein Handlungsbedarf und kein Update-Bedarf. Coolify v4.1.0 hat Config-Diff-Tracking eingeführt (#10183); der Hinweis zeigt erstmals die Lücke zwischen gespeicherter Config und dem, was beim letzten Deploy davor tatsächlich lief. Ein Deploy wendet sie an.
 

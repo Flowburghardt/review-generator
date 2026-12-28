@@ -2,7 +2,7 @@
 
 > **Dies ist das Haupt-Repo für Google-Bewertungs-Tools.** Bei „bau dem Kunden so ein Bewertungs-Tool" wird DIESES Repo verwendet, nicht `Flowburghardt/wytspace-review-generator`. Der Ableger ist eine unabhängige Kopie vom 28.03.2026 (neun Stunden nach diesem Repo), läuft für `feedback.wytspace.studio` und `fblagerboxxen.w-y-t.space` und steht noch auf der alten Sterne-Logik. Details in der README.
 
-> **Kein Auto-Deploy.** Git-Source ist „Public GitHub" ohne GitHub-App, es gibt keinen Webhook. Ein Push nach `main` ändert live nichts — der Deploy wird manuell ausgelöst (App-UUID `s40g4owg8oc80wksowwkcsss`, Coolify/Aurora) und dauert ~270 s. Danach mit Cache-Buster gegenprüfen.
+> **Auto-Deploy ist an.** Git-Source ist die GitHub-App (seit 08.09.2026, geprüft am 28.12.2026). Ein Push nach `main` geht **sofort live** (App-UUID `s40g4owg8oc80wksowwkcsss`, Coolify/Aurora) und dauert ~270 s. Danach mit Cache-Buster gegenprüfen.
 
 ## Commands
 
@@ -89,4 +89,4 @@ Docker Multi-Stage Build. Coolify auf `quality.burghardt.works` (Aurora, 62.169.
 
 - `BUILD_STANDALONE=true` als Environment Variable
 - `ANTHROPIC_API_KEY` als Secret
-- **Auto-Deploy on Push auf `main`** → auf Feature-Branch arbeiten, erst nach grünen Gates mergen. Rückweg: `git revert <merge-commit>` + Push
+- **Auto-Deploy on Push auf `main`** → auf Feature-Branch arbeiten, erst nach grünen Gates mergen. Rückweg: `git revert <commit>` (bei einem Merge-Commit mit `-m 1`) + Push
