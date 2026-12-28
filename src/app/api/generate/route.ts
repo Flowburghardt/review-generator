@@ -251,7 +251,7 @@ export async function POST(request: NextRequest) {
 Baue genau eine kleine Unsauberkeit ein, wie sie in echten Bewertungen vorkommt — ein fehlendes Komma, ein "das" statt "dass", ein abgehackter Satz ohne Verb, oder ein zusammengezogenes Wort ("aufm", "hab"). Sie darf nicht wie ein Tippfehler im Firmennamen aussehen und nicht den Sinn verdrehen.`
     : `SAUBERKEIT: Rechtschreibung und Zeichensetzung korrekt.`;
 
-  const systemPrompt = `Du schreibst eine Google-Bewertung im Namen eines Kunden für "${config.businessName}" (${config.aiContext}). Der Inhaber heißt ${config.ownerName}. Du schreibst AUS SICHT DES KUNDEN, in der Ich-Form.
+  const systemPrompt = `Du schreibst eine Google-Bewertung im Namen eines Kunden für "${config.reviewName ?? config.businessName}" (${config.aiContext}). Der Inhaber heißt ${config.ownerName}. Du schreibst AUS SICHT DES KUNDEN, in der Ich-Form.
 
 DAS HIER IST DER KERN:
 Der Kunde hat die folgenden Aussagen selbst angeklickt. Bau den Text um EINE ODER ZWEI davon herum und erzähle sie aus. Nicht alle abarbeiten — such dir die stärkste aus und mach sie konkret.

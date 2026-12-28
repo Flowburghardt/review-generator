@@ -12,6 +12,11 @@ export interface ProjectTypeConfig {
 export interface ClientConfig {
   slug: string;
   businessName: string;
+  /**
+   * Schreibweise im erzeugten Bewertungstext, falls sie von `businessName`
+   * abweicht: Die Klammern der Wortmarke "burghardt.works()" schreibt kein Kunde.
+   */
+  reviewName?: string;
   ownerName: string;
   welcomeText: string;
   googleReviewUrl: string;
@@ -30,7 +35,7 @@ export interface ClientConfig {
   feedbackEmail?: string;
   /**
    * Wer in den festen Oberflächentexten spricht: "ich" für Einzelunternehmer,
-   * "wir" für Teams. Fehlt das Feld, gilt "wir". burghardt.studio steht auf
+   * "wir" für Teams. Fehlt das Feld, gilt "wir". burghardt.works steht auf
    * "ich" (Markenkarte: nie „Wir", Florian arbeitet allein). Sätze in der
    * Stimme der Kundin (Chips, Platzhalter) sind davon nicht betroffen.
    */
