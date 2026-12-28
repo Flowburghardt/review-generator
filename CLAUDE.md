@@ -85,7 +85,7 @@ Fonts: Cera PRO (Display, lokal) + Inter (Body).
 
 ## Deployment
 
-Docker Multi-Stage Build. Coolify auf `quality.burghardt.studio` (Aurora, 62.169.30.171).
+Docker Multi-Stage Build. Coolify auf `quality.burghardt.works` (Aurora, 62.169.30.171). Die alte Adresse `quality.burghardt.studio` bleibt als zweite Domain erreichbar.
 
 - `BUILD_STANDALONE=true` als Environment Variable
 - `ANTHROPIC_API_KEY` als Secret

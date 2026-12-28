@@ -1,8 +1,9 @@
 {
   "slug": "burghardt-studio",
-  "businessName": "burghardt.studio",
+  "businessName": "burghardt.works()",
+  "reviewName": "burghardt.works",
   "ownerName": "Florian",
-  "welcomeText": "Erstell dir in einer halben Minute eine Bewertung für burghardt.studio — Florian Burghardt. Du klickst an, was zutrifft, der Rest schreibt sich von selbst.",
+  "welcomeText": "Erstell dir in einer halben Minute eine Bewertung für burghardt.works() — Florian Burghardt. Du klickst an, was zutrifft, der Rest schreibt sich von selbst.",
   "googleReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJLwJ2LxxtpEcRYRBwbGm6bKA",
   "branding": {
     "accentColor": "#c8a98a",
@@ -85,6 +86,6 @@
     "lief nicht so rund"
   ],
   "aiContext": "Freelance Design-Studio für Branding, Webdesign, Fotografie und KI-Workflows in Erfurt",
-  "feedbackEmail": "hello@burghardt.studio",
+  "feedbackEmail": "flo@burghardt.works",
   "perspektive": "ich"
 }

@@ -1,4 +1,4 @@
-# Review Generator — quality.burghardt.studio
+# Review Generator — quality.burghardt.works
 
 > ## ⭐ Dies ist das Haupt-Repo
 >
@@ -9,7 +9,7 @@
 > | | `review-generator` (hier) | `wytspace-review-generator` |
 > |---|---|---|
 > | Erstellt | 28.03.2026, 04:48 | 28.03.2026, 13:55 |
-> | Live auf | quality.burghardt.studio | feedback.wytspace.studio · fblagerboxxen.w-y-t.space |
+> | Live auf | quality.burghardt.works | feedback.wytspace.studio · fblagerboxxen.w-y-t.space |
 > | Kunden-Configs | `burghardt-studio` | `lagerboxxen`, `wytspace-studio` |
 > | Stand | **aktuell** — Fakten-Chips, 5 Stile, Sonnet 5 | **veraltet** — Sterne, Adjektiv-Tags, Haiku 4.5 |
 > | Letzter Push | laufend | 29.03.2026 |
@@ -24,7 +24,7 @@ Hilft Kunden dabei, eine Google-Bewertung zu schreiben, die nach ihnen klingt. D
 
 **Stack:** Next.js 15 · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Anthropic SDK (Claude Sonnet 5)
 
-**Live:** https://quality.burghardt.studio
+**Live:** https://quality.burghardt.works (alte Adresse `quality.burghardt.studio` bleibt erreichbar)
 
 ---
 
@@ -54,7 +54,7 @@ Deshalb tragen die Chips heute **Aussagen**: „Seite war schnell online", „ha
 
 ## Multi-Tenant
 
-Ein JSON-File pro Kunde in `src/config/clients/`. Root-URL (`/`) = burghardt.studio, weitere Kunden über ihren Slug (`/kundenname`).
+Ein JSON-File pro Kunde in `src/config/clients/`. Root-URL (`/`) = burghardt.works (Slug bleibt `burghardt-studio`), weitere Kunden über ihren Slug (`/kundenname`).
 
 > **Stand heute: nur `burghardt-studio` ist registriert.** Jeder andere Slug liefert 404 (`notFound()`). Die Struktur ist für weitere Kunden vorbereitet, aber noch nicht befüllt.
 
@@ -181,14 +181,14 @@ Docker Multi-Stage Build auf Coolify (VPS Aurora, `w-y-t.space`).
 - `BUILD_STANDALONE=true`
 - `ANTHROPIC_API_KEY=sk-ant-...`
 
-**Domain:** `quality.burghardt.studio`
+**Domains:** `quality.burghardt.works` (Hauptadresse seit 28.12.2026) und `quality.burghardt.studio` (bleibt, steht in alten Mails)
 **App-UUID:** `s40g4owg8oc80wksowwkcsss` (Coolify-Instanz Aurora)
 **DNS:** A-Record → `62.169.30.171`
 **SSL:** Automatisch via Traefik
 
-> **Kein Auto-Deploy.** Die Git-Source steht auf „Public GitHub" ohne GitHub-App-Integration (`source_id: 0`) — es existiert kein Webhook, der auf Pushes hört. Ein Push nach `main` allein ändert live **nichts**; das wurde am 21.08.2026 verifiziert (Push durch, sechs Minuten später weiterhin die alte Version, `list_deployments` leer).
+> **Auto-Deploy ist an.** Die Git-Source ist seit 08.09.2026 die GitHub-App (`is_auto_deploy_enabled: true`, geprüft am 28.12.2026). Jeder Push nach `main` geht **sofort live**.
 
-Deploy manuell auslösen:
+Von Hand auslösen (z. B. nach einer Änderung an Domain oder Umgebungsvariablen):
 
 ```
 coolify deploy s40g4owg8oc80wksowwkcsss     # via MCP: mcp__coolify-mcp__deploy
@@ -197,10 +197,10 @@ coolify deploy s40g4owg8oc80wksowwkcsss     # via MCP: mcp__coolify-mcp__deploy
 Dauer rund 4–5 Minuten (gemessen: 270 s). Danach mit Cache-Buster gegenprüfen, nicht dem Status glauben:
 
 ```bash
-curl -s "https://quality.burghardt.studio/?cb=$(date +%s)" | grep "Erstell dir in einer halben Minute"
+curl -s "https://quality.burghardt.works/?cb=$(date +%s)" | grep "Erstell dir in einer halben Minute"
 ```
 
-Trotzdem auf einem Feature-Branch arbeiten und erst nach grünen Gates mergen — der Rückweg ist `git revert -m 1 <merge-commit>` plus erneuter manueller Deploy.
+Trotzdem auf einem Feature-Branch arbeiten und erst nach grünen Gates mergen — der Rückweg ist `git revert -m 1 <merge-commit>` plus Push, das deployt von selbst.
 
 **Zu „45 unapplied configuration changes" im Coolify-UI:** Kein Handlungsbedarf und kein Update-Bedarf. Coolify v4.1.0 hat Config-Diff-Tracking eingeführt (#10183); der Hinweis zeigt erstmals die Lücke zwischen gespeicherter Config und dem, was beim letzten Deploy davor tatsächlich lief. Ein Deploy wendet sie an.
 
